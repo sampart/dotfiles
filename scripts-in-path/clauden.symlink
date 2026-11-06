@@ -19,19 +19,24 @@ resolve_abs() {
 
 nono_extra_allow=()
 
-if git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  git_dir=$(resolve_abs "$(git rev-parse --git-dir)")
-  common_dir=$(resolve_abs "$(git rev-parse --git-common-dir)")
+# If $1 is inside a linked git worktree, add the main repo root to
+# nono_extra_allow.
+allow_worktree_main_repo() {
+  local dir=$1 git_dir common_dir
+  git -C "$dir" rev-parse --is-inside-work-tree >/dev/null 2>&1 || return 0
+  git_dir=$(cd "$dir" && resolve_abs "$(git rev-parse --git-dir)")
+  common_dir=$(cd "$dir" && resolve_abs "$(git rev-parse --git-common-dir)")
 
   # In the main worktree these are the same path. In a linked worktree
   # (`git worktree add`), --git-dir is the per-worktree .git/worktrees/<id>
   # dir but --git-common-dir points at the main repo's real .git, whose
   # parent is the main repo's root.
   if [[ "$git_dir" != "$common_dir" ]]; then
-    main_repo_root=$(dirname "$common_dir")
-    nono_extra_allow+=(--allow "$main_repo_root")
+    nono_extra_allow+=(--allow "$(dirname "$common_dir")")
   fi
-fi
+}
+
+allow_worktree_main_repo "$PWD"
 
 # ---------------------------------------------------------------------------
 # Allow Now Foster's `local_path` (a bit hacky, but it's the main use case)
@@ -43,7 +48,10 @@ if [[ -f "$now_foster_yml" ]]; then
   local_path=$(sed -nE 's/^[[:space:]]*local_path:[[:space:]]*([^#]*[^#[:space:]]).*/\1/p' "$now_foster_yml" \
     | head -n 1 | tr -d "\"'")
   local_path="${local_path/#\~/$HOME}"
-  [[ -n "$local_path" ]] && nono_extra_allow+=(--allow "$local_path")
+  if [[ -n "$local_path" ]]; then
+    nono_extra_allow+=(--allow "$local_path")
+    allow_worktree_main_repo "$local_path"
+  fi
 fi
 
 # ---------------------------------------------------------------------------
