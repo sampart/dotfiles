@@ -246,3 +246,9 @@ ssh-add --apple-use-keychain ~/.ssh/id_ed25519
 # This setting only affects apps installed via `brew bundle`, I think.
 export HOMEBREW_CASK_OPTS="--appdir=~/Applications"
 eval "$(/opt/homebrew/bin/brew shellenv zsh)"
+
+# https://stackoverflow.com/questions/47310537/how-to-change-zsh-autosuggestions-color
+# (I found that my kitty theme required this change to make the autosuggestions distinct.)
+# Colours listed here: https://www.ditig.com/256-colors-cheat-sheet
+# You can also use hex codes for colours, e.g. 'fg=#ff0000' for red.
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=102'
