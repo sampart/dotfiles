@@ -1,5 +1,7 @@
 # OS-specific git configuration for Mac
 
+[core]
+	hooksPath = /Users/sam/.git-hooks
 [credential]
 	helper = osxkeychain
 [diff]
