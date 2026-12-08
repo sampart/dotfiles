@@ -19,7 +19,7 @@
 
 # Sign commits on my work computer, but not on my personal one.
 [user]
-	signingkey = /Users/sam/.ssh/id_ed25519.pub
+	signingkey = /Users/sam/.ssh/id_ecdsa.pub
 [tag]
   gpgsign = true
 [gpg]
