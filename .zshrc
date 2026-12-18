@@ -183,20 +183,20 @@ function task() {
 }
 
 # If a PR has been merged from the task branch, and you want to now "reset"
-# the task branch to the latest main, you can use this function.
+# the task branch to the latest origin/main, you can use this function.
+#
+# Warning: Any changes in the current branch that aren't in origin/main will
+# be lost!
+#
+# It builds off origin/main rather than local main, because the local main
+# will be checked out in another worktree and git won't let you update it
+# directly. Building off origin/main means that you don't need to first
+# switch to the other worktree and manually update main.
 function task-prm() {
-  # first check that main has been updated
-  git fetch
-  main_diff=$(git diff main..origin/main 2>/dev/null)
-  if [ -n "$main_diff" ]; then
-    echo "main is not up to date with origin/main. Run git pull in the main worktree first."
-    return 1
-  fi
-
   branch_name="$(git symbolic-ref HEAD 2>/dev/null)" || branch_name="(unnamed branch)"; # detached HEAD
   branch_name=${branch_name##refs/heads/};
 
-  git checkout -b "rebase-tmp-$branch_name" main || return 1
+  git checkout -b "rebase-tmp-$branch_name" origin/main || return 1
   git branch -D "$branch_name" || return 1
   git branch -m "$branch_name" || return 1
 }
