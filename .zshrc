@@ -218,6 +218,16 @@ function tasks() {
   git worktree list
 }
 
+# Alias for Heroku command to ensure proper terminal handling for `heroku run`
+# TERM=xterm-kitty causes problems with the Rails console on Heroku.
+heroku() {
+  if [[ $1 == run ]]; then
+    TERM=xterm-256color command heroku "$@"
+  else
+    command heroku "$@"
+  fi
+}
+
 # If rbenv is installed, ensure that it's in the path and initialised
 if [ -x "$(command -v rbenv)" ]; then
   echo $PATH | grep rbenv >/dev/null || export PATH="$HOME/.rbenv/bin:$PATH"
