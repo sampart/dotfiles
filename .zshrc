@@ -192,6 +192,10 @@ function task() {
 function task-prm() {
   git fetch origin main
   git rebase origin/main
+
+  # the rebase above sets the tracking branch to origin/main
+  # we don't want that; we'll set up our own remote tracking branch when we push
+  git branch --unset-upstream
 }
 
 # And a function to delete the worktree when the task is done.
