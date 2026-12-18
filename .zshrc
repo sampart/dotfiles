@@ -250,7 +250,7 @@ THOR_MERGE=bcomp
 export PATH="$HOME/.local/bin:$PATH"
 
 # Add key to agent so commits can be signed without asking for password every time
-ssh-add --apple-use-keychain ~/.ssh/id_ed25519
+ssh-add --apple-use-keychain ~/.ssh/id_ecdsa
 
 # Avoid needing laptop admin credentials for apps by installing in ~/Applications
 # This setting only affects apps installed via `brew bundle`, I think.
